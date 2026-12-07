@@ -1,0 +1,109 @@
+PROCUREMENT & CANVASSING SYSTEM — DEMO ACCOUNTS
+================================================
+
+These accounts are created when you run:
+
+    php artisan migrate:fresh --seed
+
+They are for local/demo use only. Change or delete them before going live.
+All demo accounts use the password: password
+
+The "legacy role" column is the old Head/Member canvass role stored in
+users.role. The "procurement roles" are assigned through
+spatie/laravel-permission (roles/permissions tables).
+
+
+1. HEAD / SYSTEM ADMINISTRATOR
+------------------------------
+Email           : head@canvass.test
+Password        : password
+Name            : Maria Santos
+Legacy role     : head
+Procurement roles:
+    - system_administrator   (manage users, departments, budgets, settings, reports, audit logs)
+    - approver               (approval workflow access)
+    - department_head        (approval level 1 for purchase requests)
+    - purchasing_manager     (approval level 1 for abstracts, level 2 for PRs)
+    - finance_officer        (approval level 3 for PRs / abstract finance review)
+    - general_manager        (final approval above the configured amount thresholds)
+Can access      : everything — PRs, suppliers, RFQs, quotations, abstracts,
+                  approval workflow, purchase orders, reports, audit logs,
+                  and the legacy head canvass workspace.
+Notes           : The extra approver roles are assigned by ProcurementRolesSeeder
+                  so one demo login can complete every approval level.
+
+
+2. MEMBER / REQUESTOR
+---------------------
+Email           : member@canvass.test
+Password        : password
+Name            : Juan Dela Cruz
+Legacy role     : member
+Procurement roles:
+    - requestor              (create and track own purchase requests)
+Can access      : personal dashboard, New canvass, Requests, My canvasses,
+                  own purchase requests, notifications.
+Cannot access   : supplier management, RFQs, quotations, abstracts, approvals,
+                  purchase orders, reports or audit logs.
+
+
+3. MEMBER / REQUESTOR + BUYER
+-----------------------------
+Email           : member2@canvass.test
+Password        : password
+Name            : Ana Reyes
+Legacy role     : member
+Procurement roles:
+    - requestor              (create and track own purchase requests)
+    - buyer                  (run the canvassing/procurement workflow)
+Can access      : everything a Requestor can, plus suppliers, RFQs, quotations,
+                  abstracts, purchase orders, reports and the approval workflow
+                  menu (decisions still require an assigned approver role).
+Cannot access   : audit logs and system settings (unless also an admin/approver).
+
+
+4. VENDOR / SUPPLIER PORTAL
+---------------------------
+Email           : vendor@canvass.test
+Password        : password
+Name            : Vendor Contact
+Legacy role     : member
+Procurement roles:
+    - vendor                 (supplier portal only)
+Linked supplier : Villasis Office & School Supply
+                  (linked automatically by ProcurementMasterDataSeeder to the
+                   first accredited supplier)
+Can access      : Supplier portal at /supplier-portal — assigned RFQs, submit
+                  and edit own quotations, upload supporting documents,
+                  notifications.
+Cannot access   : internal procurement menus, other suppliers' RFQs or
+                  quotations, or any head/admin screen.
+Notes           : Vendors are redirected to /supplier-portal after login.
+
+
+ROLE SUMMARY
+------------
+Role                    Main capability
+----------------------  ------------------------------------------------
+system_administrator    Full system administration and reports
+approver                Approval workflow access
+department_head         PR approval level 1
+purchasing_manager      PR level 2 / Abstract level 1
+finance_officer         PR level 3 / Abstract finance review
+general_manager         Final approval / management review
+requestor               Create and track purchase requests
+buyer                   Suppliers, RFQs, quotations, abstracts, POs
+vendor                  Own RFQs and quotations via supplier portal
+
+
+NOTES
+-----
+* There is no public registration page. Accounts are created inside the app
+  by a head/administrator under Management > Accounts.
+* All demo passwords are "password" — change them before deployment.
+* The accounts are intentionally not displayed on the login screen.
+* Approval amounts are configurable in Management > System Settings
+  (approval_level_1 / 2 / 3).
+* The legacy Head/Member canvass screens are still present alongside the new
+  procurement modules; they were preserved during the phased rebuild.
+* To reset demo data: php artisan migrate:fresh --seed

@@ -1,0 +1,50 @@
+CANVASSING AND SUPPLIER QUOTATION MANAGEMENT SYSTEM
+ACCOUNTS
+==================================================
+
+All accounts use the password: password
+
+INTERNAL ACCOUNTS
+-----------------
+Admin     admin@canvass.test
+Employee  employee@canvass.test
+
+No approval step is required. Requests are generated immediately as
+Processed and become Completed when the final report is marked complete.
+No organization-head account is seeded.
+
+SUPPLIER ACCOUNTS
+-----------------
+Each supplier account is linked to one supplier.
+
+supplier1@canvass.test   SUP-001  Urdaneta Office Essentials
+supplier2@canvass.test   SUP-002  Pangasinan School Supply Hub
+supplier3@canvass.test   SUP-003  Northgate Computer & Peripherals
+supplier4@canvass.test   SUP-004  Urdaneta Industrial Hardware
+supplier5@canvass.test   SUP-005  Ilocos-Region Janitorial Supply
+supplier6@canvass.test   SUP-006  Poblacion Print & Packaging
+supplier7@canvass.test   SUP-007  Agno Trading & General Merchandise
+supplier8@canvass.test   SUP-008  Urdaneta Electrical Solutions
+supplier9@canvass.test   SUP-009  Binalonan Road Furniture Mart
+supplier10@canvass.test  SUP-010  Metro Urdaneta Medical Supplies
+
+SEEDED WORKFLOW
+--------------------
+CR-2026-0001
+  Status: Processed
+  Owner:  employee@canvass.test
+  Use:    Sign in as the employee to select three suppliers and send the RFQs.
+
+CR-2026-0002
+  Status: Quotations Received
+  Owner:  employee@canvass.test
+  Suppliers with quotations:
+    - Northgate Computer & Peripherals / supplier3@canvass.test
+    - Urdaneta Office Essentials / supplier1@canvass.test
+    - Agno Trading & General Merchandise / supplier7@canvass.test
+  Use: Sign in as the employee to compare quotations and complete the final report.
+
+IMPORTANT
+---------
+All supplier records, contact details, products, and prices are sample
+data provided with this project.
